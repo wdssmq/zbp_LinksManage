@@ -21,6 +21,10 @@ function LinksManage_Ajax($src)
   if ("LinksManage" !== $src) {
     return;
   }
+  if (!$zbp->CheckRights('PageMng')) {
+    JsonReturn(array());
+    return;
+  }
   $objResult = array();
   $q = GetVars('q', 'GET');
   if (empty($q)) {
@@ -47,6 +51,7 @@ function LinksManage_Ajax($src)
   }
   // 页面
   $w = array();
+  $w[] = array('=', 'log_Status', 0);
   $w[] = array('search', 'log_Title', 'log_Intro', 'log_Content', $q);
   $pageList = $zbp->GetPageList(
     "*",
